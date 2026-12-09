@@ -1,0 +1,194 @@
+========================================================================================
+Experiment No. 1: Linux Installation, GCC Compilation and Makefile Automation
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  (a) Install and configure Linux on VirtualBox; (b) learn the basics of GCC, how a
+  program is compiled and executed; (c) view and change file timestamps and automate
+  build and run steps with a Makefile.
+
+OBJECTIVE
+  To install and customise a Linux distribution in a VirtualBox virtual machine,
+  understand the four stages of compiling a C program with GCC, and use timestamps and
+  make to automate the workflow.
+
+LEARNING OUTCOMES
+  - Prepare the environment by installing Oracle VirtualBox and downloading a Linux ISO
+      such as Ubuntu.
+  - Create and configure a virtual machine with suitable RAM, CPU cores and virtual
+      disk.
+  - Boot from the ISO, complete the installation and create the initial user account.
+  - Check the running system and install Guest Additions for better screen scaling and
+      clipboard sharing.
+  - Explain the frontend, middle-end and backend of GCC and the four compilation stages.
+  - Use GCC flags (-E, -S, -c, -o, -Wall) and inspect the .i, .s and .o intermediate
+      files.
+  - Read and change access and modify timestamps with stat and touch, and automate
+      builds with make.
+
+PART A: INSTALLING LINUX IN VIRTUALBOX
+--------------------------------------
+  Introduction
+  Linux is a Unix-like operating system kernel first written by Linus Torvalds in 1991.
+  A complete Linux distribution is built around this kernel. Linux is open source and is
+  distributed under licences such as the GNU GPL. It runs on servers, desktops, embedded
+  devices, phones and supercomputers, and is valued for its stability, security and wide
+  hardware support.
+
+  Steps
+  1. Download VirtualBox from https://www.virtualbox.org/ and install it for your
+     operating system.
+  2. Download an installation ISO for a distribution such as Ubuntu, Fedora or Debian
+     from its official site.
+  3. Open VirtualBox and click New. Choose Linux as the type and the matching version
+     (for example Ubuntu 20.04), then click Next.
+  4. Allocate RAM. Leave enough memory for the host machine as well, then click Next.
+  5. Select 'Create a virtual hard disk now' and click Create. Keep VDI as the file
+     type.
+  6. Choose Dynamically allocated (uses space only as needed) or Fixed size (reserves
+     all space at once), set the location and size, then click Create.
+  7. Open Settings for the VM. Under System you can change boot order, EFI or IO APIC.
+     Under Display you can change video memory or 3D acceleration. Under Storage,
+     attach the Linux ISO to the optical drive.
+  8. Start the VM and follow the installer for language, keyboard, time zone and disk
+     partitioning. When it finishes, remove the ISO from the optical drive and
+     restart.
+
+  [Insert screenshots: VM creation, Settings > Storage, and the installed desktop.]
+
+  Configuration and customisation
+  After the first boot, set up the system to suit your work: update packages, install
+  Guest Additions, and adjust display scaling and shared clipboard. Record each change
+  you make.
+
+  [Insert screenshots of the configuration steps and final output.]
+
+
+PART B: INTRODUCTION TO THE GCC COMPILER
+----------------------------------------
+  Basics of GCC
+  GCC (GNU Compiler Collection) is a free, open-source suite of compilers for C, C++,
+  Fortran, Ada and other languages. Its aim is a fast, efficient and portable toolchain.
+  Most Linux distributions include it by default.
+
+  Checking and installing GCC
+    gcc --version
+    gcc -v        # more detailed version information
+
+  If GCC is missing, update the package list and install build-essential, which contains
+  gcc, g++ and make:
+
+    sudo apt update
+    sudo apt install build-essential
+    gcc --version
+
+  [Insert screenshot of gcc --version output.]
+
+  Basic terminal commands used in this lab
+  Command | What it does
+  ls -l ~ | Lists details of the directories and files in the home folder, including
+  dates and times created
+  ls -l | Lists the same details for files in the current folder
+  ls | Shows only the names of files and folders
+  whoami | Prints the current user name (also used to change a password for the user)
+  mkdir FolderName | Creates a directory
+  cd FolderName / cd | Enters a directory / returns to the home directory
+  pwd | Shows the current working directory (e.g. /home/vboxuser/PracticalFolder)
+  rmdir | Removes an empty directory
+  touch FileName.ext | Creates an empty file
+  vi / nano FileName.ext | Opens a text editor. In nano, press Ctrl+X, then Y, then
+  Enter to save and exit
+  cat FileName.ext | Displays file contents in the terminal
+  cp / mv / rm | Copies, moves or renames, and deletes files
+  ln | Creates a link (shortcut) to another file
+  clear | Clears the terminal
+  ps | Lists running processes
+  echo | Prints text, used for messages and shell scripts
+  grep | Searches for a string in output or files
+
+  Compiling and running a C program
+  Create a file called File1.c with the code below, compile it, and run the result. If
+  no output name is given, GCC creates a file called a.out.
+
+    #include <stdio.h>
+    
+    int main(void)
+    {
+        printf("Hello Everyone, This is Operating System Practical\n");
+        return 0;
+    }
+
+    touch File1.c
+    gcc File1.c        # compile
+    ls                  # a.out appears
+    ./a.out             # run
+
+  [Insert screenshots of the compile and run output.]
+
+
+PART C: TIME STAMPING AND AUTOMATION WITH MAKE
+----------------------------------------------
+  Time stamps
+  Linux stores three timestamps for each file: the access time (last read), the modify
+  time (last change to content) and the change time (last change to metadata such as
+  permissions). The stat command shows all of them at once. touch can change the access
+  or modify time manually: -a sets access, -m sets modify, and -t sets the value in the
+  form YYYYMMDDhhmm.ss.
+
+    stat File2.txt
+    touch -a -t 200010192015.16 File2.txt    # set access time
+    touch -m -t 202210181920.10 File2.txt    # set modify time
+    stat File2.txt
+
+  In this run, the access time changed from 2024-02-11 21:55:07 to 2000-10-19 20:15:16,
+  and the modify time changed from 2024-02-11 21:54:51 to 2022-10-18 19:20:10.
+
+  [Insert screenshot of stat before and after the touch commands.]
+
+  Automating with a Makefile
+  A Makefile lists targets, the files they depend on, and the commands that build them.
+  Running make only rebuilds what has changed. Save the following as a file named
+  Makefile. Lines under each target must start with a TAB character, not spaces.
+
+    CC = gcc
+    CFLAGS = -Wall
+    TARGET = File1
+    SRC = File1.c
+    
+    $(TARGET): $(SRC)
+    	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+    
+    run: $(TARGET)
+    	./$(TARGET)
+    
+    clean:
+    	rm -f $(TARGET)
+    
+    stamp:
+    	date >> timestamp.log
+    	stat -c "%n | modified: %y" $(SRC) >> timestamp.log
+    
+    .PHONY: run clean stamp
+
+  1. make: builds File1 only if File1.c has changed since the last build.
+  2. make run: builds if needed, then runs the program.
+  3. make -n: shows the commands make would run without running them.
+  4. make clean: deletes the executable so the next make rebuilds it.
+  5. make stamp, then cat timestamp.log: records the date and the modify time of
+     File1.c.
+
+  [Insert screenshots of make, make run, make -n and the contents of timestamp.log.]
+
+
+RESULT
+  Linux was installed on a VirtualBox virtual machine, GCC was checked and used to
+  compile and run a C program, file timestamps were viewed and changed, and a Makefile
+  was used to automate compiling, running and logging.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

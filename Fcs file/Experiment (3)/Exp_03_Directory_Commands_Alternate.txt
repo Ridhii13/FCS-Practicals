@@ -1,0 +1,75 @@
+========================================================================================
+Experiment No. 3: Directory-Oriented Commands: cd, pwd, mkdir and rmdir
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To run the directory commands cd, pwd, mkdir and rmdir and their options.
+
+OBJECTIVE
+  To move through the filesystem tree efficiently, build nested directory structures,
+  and remove directories safely.
+
+LEARNING OUTCOMES
+  - Print the current directory in logical and physical modes with pwd.
+  - Move through the tree using shortcuts and path arguments with cd.
+  - Create nested directories and set permissions at creation with mkdir.
+  - Remove empty directories, including nested ones, with rmdir.
+  - Use the options -p, -m, -v, -L and -P.
+
+COMMANDS AND OPTIONS
+--------------------
+  pwd: print working directory
+  -L (logical) prints the value of $PWD, including symbolic link paths. This is the
+  default. -P (physical) resolves all symbolic links and shows the real path on disk.
+
+  cd: change directory
+  cd or cd ~ goes to $HOME. cd .. goes up one level. cd - returns to the directory
+  stored in $OLDPWD. cd / goes to the root. -P makes cd follow physical paths instead of
+  symbolic links.
+
+  mkdir: make directories
+  -p creates parent directories as needed and does not complain if they already exist.
+  -m sets permission bits at creation time instead of using the umask. -v prints a
+  message for each directory created.
+
+  rmdir: remove empty directories
+  rmdir only removes empty directories, which makes it a safe choice. -p removes a
+  directory and its empty parents. -v prints details for each directory processed.
+  --ignore-fail-on-non-empty suppresses the error for directories that still contain
+  files.
+
+
+LAB PROCEDURE
+-------------
+    pwd
+    pwd -P
+    
+    mkdir -pv ~/dir_lab/alpha/beta/gamma
+    mkdir -m 700 ~/dir_lab/private
+    cd ~/dir_lab/alpha/beta
+    pwd
+    cd ..
+    cd -
+    cd ~
+    
+    mkdir -v ~/dir_lab/empty_one
+    rmdir -v ~/dir_lab/empty_one
+    
+    rmdir -pv ~/dir_lab/alpha/beta/gamma   # fails while parents still hold content
+    rmdir -v ~/dir_lab/private
+
+  [Insert screenshots of pwd -L and pwd -P output, the nested directory tree (ls -R),
+  and the rmdir results.]
+
+
+RESULT
+  Directory commands were used to print, change, create and remove directories, and the
+  effect of the -p, -m, -v, -L and -P options was observed.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

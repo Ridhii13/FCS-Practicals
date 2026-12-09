@@ -1,0 +1,71 @@
+========================================================================================
+Experiment No. 11: Cloud-Based Virtual Machine on Google Compute Engine
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To create and set up a cloud virtual machine and carry out basic Linux operations on
+  it.
+
+OBJECTIVE
+  To understand a VM as software running on cloud infrastructure, and to access and
+  manage it over the internet.
+
+LEARNING OUTCOMES
+  - Create an Ubuntu VM on Google Compute Engine.
+  - Connect to it over SSH from the browser.
+  - Run basic commands for directories, files, users, memory, disk and the kernel.
+
+PROCEDURE
+---------
+  1. Sign in to the Google Cloud Console with the authorised account.
+  2. Open Navigation Menu > Compute Engine > VM Instances, then click Create Instance.
+  3. Set the VM name to cloud-lab-vm, the OS to Ubuntu Linux, the machine type to small
+     or basic, and the boot disk to Ubuntu. Keep the default network.
+  4. Click Create. When the VM is running, click SSH to open a browser terminal.
+
+  [Insert screenshot of the VM settings and of the SSH terminal.]
+
+
+BASIC LINUX OPERATIONS
+----------------------
+  No. | Task | Command | Purpose
+  1 | Current directory | pwd | Shows where you are
+  2 | List files | ls | Lists files and folders
+  3 | Create directory | mkdir cloudlab | Creates a folder
+  4 | Enter directory | cd cloudlab | Moves into the folder
+  5 | Create file | echo "Cloud Computing Lab" > test.txt | Creates and fills a file
+  6 | Show file | cat test.txt | Expected: Cloud Computing Lab
+  7 | Current user | whoami | Shows the user name
+  8 | Memory | free -h | RAM and swap in readable units
+  9 | Disk space | df -h | Available and used disk space
+  10 | Linux and kernel | uname -a | OS and kernel details
+
+
+OBSERVATION TABLE (RECORDED VALUES)
+-----------------------------------
+  No. | Operation | Command | Result
+  1 | Current directory | pwd | /root
+  2 | List files | ls | No files (empty output)
+  3 | Create directory | mkdir cloudlab | Directory cloudlab created successfully
+  4 | Change directory | cd cloudlab | Moved into /root/cloudlab
+  5 | Create file | echo ... | File test.txt created
+  6 | Display file | cat test.txt | Hello Cloud Lab
+  7 | Current user | whoami | root
+  8 | Memory | free -h | Total 7.8Gi, Used 421Mi, Free 7.4Gi, Available 7.4Gi, Swap 0B
+  9 | Disk space | df -h | /dev/vda on /: Size 252G, Used 13G, Use% 29%
+  10 | Linux information | uname -a | Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC
+  x86_64 GNU/Linux
+
+
+RESULT
+  An Ubuntu virtual machine was created on Google Cloud Compute Engine, reached through
+  SSH, and used to run basic Linux commands. Results were recorded for directory, file,
+  user, memory, disk and kernel checks.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

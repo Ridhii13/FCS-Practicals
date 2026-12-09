@@ -1,0 +1,104 @@
+========================================================================================
+Experiment No. 9: GitHub Repository: Creating and Synchronising Local and Remote Repositories
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To create a GitHub repository and keep local and remote copies in sync using Git
+  commands.
+
+OBJECTIVE
+  To connect a local repository to a remote host, publish commits, clone, and fetch and
+  pull changes.
+
+LEARNING OUTCOMES
+  - Create an empty remote repository on GitHub.
+  - Link a local repository with git remote add.
+  - Publish commits with git push -u.
+  - Clone with git clone and move changes between copies with git push, git fetch and
+      git pull.
+  - Inspect remotes with git remote -v.
+
+BEFORE YOU START
+----------------
+  - Install Git on your machine.
+  - Have a GitHub account (sign up at github.com).
+  - Set up authentication. For HTTPS pushes, GitHub needs either an SSH key or a
+      Personal Access Token (PAT), which you use in place of a password.
+
+
+PROCEDURE
+---------
+  1. Create an empty remote repository on GitHub
+  1. Log in, click the + icon at the top right, and choose New repository.
+  2. Name it github-sync-demo and choose Public or Private.
+  3. Leave 'Add a README file', 'Add .gitignore' and 'Choose a license' unticked, so the
+     remote starts empty.
+  4. Click Create repository, then copy its HTTPS or SSH URL.
+
+  2. Create and link the local repository
+    mkdir ~/github-sync-demo
+    cd ~/github-sync-demo
+    git init
+    echo "# GitHub Synchronization Lab" > README.md
+    echo "console.log('Sync complete!');" > index.js
+    git add .
+    git commit -m "feat: Initial project setup"
+    git branch -M main
+    git remote add origin https://github.com/YOUR_USERNAME/github-sync-demo.git
+    git remote -v
+
+  3. Push to GitHub
+    git push -u origin main
+
+  If asked for a password over HTTPS, enter your GitHub username and paste your PAT.
+
+  4. Clone into a second folder
+    cd ~
+    git clone https://github.com/YOUR_USERNAME/github-sync-demo.git cloned_project
+    cd ~/cloned_project
+    git log --oneline
+
+  5. Make a change in the clone and push it
+    echo "New line added from secondary environment." >> README.md
+    git add README.md
+    git commit -m "docs: Update README from secondary workspace"
+    git push
+
+  6. Pull the change into the original workspace
+    cd ~/github-sync-demo
+    git pull origin main
+    cat README.md
+    git log --oneline
+
+  [Insert screenshots of the GitHub repository page after the first push and after the
+  pull.]
+
+
+COMMAND SUMMARY
+---------------
+  Command | Action | Notes
+  git remote add <name> <url> | Links a remote URL to a short name (usually origin) |
+  Used to link local repos to GitHub or GitLab
+  git remote -v | Lists remote names and their URLs | Shows fetch and push addresses
+  git push <remote> <branch> | Uploads local commits to the remote | Add -u on the first
+  push to set upstream
+  git clone <url> [dir] | Downloads a full copy and sets up tracking | Adds the origin
+  alias automatically
+  git fetch <remote> | Downloads updates without changing your files | Safe way to see
+  incoming changes
+  git pull <remote> <branch> | Fetches and merges into the current branch | Same as
+  fetch followed by merge
+
+
+RESULT
+  A GitHub repository was created, a local repository was linked and pushed, a second
+  copy was cloned, changed and pushed, and the changes were pulled back into the
+  original workspace.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

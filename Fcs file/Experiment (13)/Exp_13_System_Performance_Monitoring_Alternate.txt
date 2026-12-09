@@ -1,0 +1,95 @@
+========================================================================================
+Experiment No. 13: System Performance Monitoring: top, htop, vmstat, iostat and free
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To analyse system performance by monitoring CPU use, memory, disk activity and running
+  processes with Linux tools.
+
+OBJECTIVE
+  To use the main Linux monitoring commands and to know what each one shows.
+
+LEARNING OUTCOMES
+  - Use top to see CPU, memory and per-process usage.
+  - Use htop for an interactive view of processes and resources.
+  - Use vmstat for CPU, memory, swap and system activity over time.
+  - Use iostat for CPU and disk input/output.
+  - Use free -h for memory and swap.
+
+REQUIREMENTS
+------------
+  - A computer or laptop, or an Ubuntu virtual machine.
+  - Ubuntu or another Linux system.
+  - A terminal.
+
+
+TOOLS
+-----
+  Command | What it shows
+  top | Running processes, CPU and memory use
+  htop | Interactive view of processes and resources
+  vmstat | CPU, memory, processes and system activity
+  iostat | CPU and disk I/O statistics
+  free | Memory and swap use
+
+
+PROCEDURE
+---------
+  Step 1: top
+  Run top and watch CPU use, memory, PIDs, and each process's CPU and memory use. Press
+  q to quit.
+
+    top
+
+  Step 2: htop
+  If htop is missing, install it first. Press F10 to exit.
+
+    sudo apt update
+    sudo apt install htop
+    htop
+
+  Step 3: vmstat
+  Run once, then with a 2-second interval. Press Ctrl+C to stop the continuous run.
+
+    vmstat
+    vmstat 2
+
+  Step 4: iostat
+  If iostat is missing, install the sysstat package. Watch CPU use and read and write
+  activity on disks. Press Ctrl+C to stop.
+
+    sudo apt install sysstat
+    iostat
+    iostat 2
+
+  Step 5: free
+  Note the total, used, free and available memory, and the swap figures.
+
+    free -h
+
+  [Insert screenshots of each command's output.]
+
+
+OBSERVATION TABLE
+-----------------
+  No. | Command | What was monitored | Observation
+  1 | top | CPU and processes | Real-time CPU use and running processes
+  2 | htop | CPU, memory and processes | Interactive view of CPU, memory and processes
+  3 | vmstat | CPU and memory | CPU, memory and system statistics
+  4 | iostat | Disk activity | CPU and disk I/O statistics
+  5 | free -h | Memory and swap | Total, used, free, available memory and swap
+
+  Add your own readings in the Observation column.
+
+
+RESULT
+  CPU, memory, disk and process activity were observed with top, htop, vmstat, iostat
+  and free, and the readings were recorded in an observation table.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

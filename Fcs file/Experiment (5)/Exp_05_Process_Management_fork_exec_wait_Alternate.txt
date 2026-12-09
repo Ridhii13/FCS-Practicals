@@ -1,0 +1,146 @@
+========================================================================================
+Experiment No. 5: Process Creation and Management with fork(), exec() and wait()
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To write programs that create and manage processes with the system calls fork(),
+  exec() and wait(), and to study the parent-child relationship and the process
+  lifecycle in Linux.
+
+OBJECTIVE
+  To create child processes, replace their program image, synchronise parent and child,
+  and inspect PIDs and the process tree.
+
+LEARNING OUTCOMES
+  - Create a child process with fork() and use the return value to choose the code path
+      for parent and child.
+  - Replace a process's memory image with a new program using exec().
+  - Synchronise with wait() and waitpid() and read the child's exit status.
+  - Examine PID, PPID and the process hierarchy with ps and pstree.
+
+PROGRAM 1: FORK() AND PROCESS IDS
+---------------------------------
+  The program below creates a child. The child sees 0 from fork(), while the parent sees
+  the child's PID. Save it as fork_demo.c.
+
+    #include <stdio.h>    // printf(), perror()
+    #include <stdlib.h>   // exit(), EXIT_FAILURE
+    #include <unistd.h>   // fork(), getpid(), getppid()
+    #include <sys/types.h> // pid_t
+    
+    int main(void) {
+        pid_t pid = fork();
+    
+        if (pid < 0) {
+            perror("Fork failed");
+            exit(EXIT_FAILURE);
+        } else if (pid == 0) {
+            /* child */
+            printf("[CHILD]  PID: %d | PPID: %d\n", getpid(), getppid());
+        } else {
+            /* parent */
+            printf("[PARENT] PID: %d | child PID: %d\n", getpid(), pid);
+        }
+        return 0;
+    }
+
+    gcc -Wall fork_demo.c -o fork_demo
+    ./fork_demo
+
+  [Insert screenshot of the output showing both processes.]
+
+
+PROGRAM 2: REPLACING THE CHILD WITH EXEC()
+------------------------------------------
+  Here the child calls execlp() to replace its code with ls -l. If execlp returns, it
+  has failed. Save as exec_demo.c.
+
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <sys/types.h>
+    
+    int main(void) {
+        pid_t pid = fork();
+    
+        if (pid < 0) {
+            perror("Fork failed");
+            exit(EXIT_FAILURE);
+        } else if (pid == 0) {
+            printf("[CHILD] Replacing my image with 'ls -l'...\n");
+            execlp("ls", "ls", "-l", NULL);   /* arguments: file, argv0, argv1, ..., NULL */
+            perror("execlp failed");          /* reached only if execlp fails */
+            exit(EXIT_FAILURE);
+        } else {
+            printf("[PARENT] Child started. Parent carries on...\n");
+        }
+        return 0;
+    }
+
+    gcc -Wall exec_demo.c -o exec_demo
+    ./exec_demo
+
+  [Insert screenshot of the output.]
+
+
+PROGRAM 3: WAITING FOR THE CHILD AND READING ITS EXIT STATUS
+------------------------------------------------------------
+  The parent blocks in wait() until the child exits, then reads the exit code. The child
+  sleeps for two seconds and exits with status 42. Save as wait_demo.c.
+
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <sys/types.h>
+    #include <sys/wait.h>   // wait(), WIFEXITED(), WEXITSTATUS()
+    
+    int main(void) {
+        int status;
+        pid_t pid = fork();
+    
+        if (pid < 0) {
+            perror("Fork failed");
+            exit(EXIT_FAILURE);
+        } else if (pid == 0) {
+            printf("[CHILD] Working... sleeping for 2 seconds.\n");
+            sleep(2);
+            printf("[CHILD] Exiting with status 42.\n");
+            exit(42);
+        } else {
+            printf("[PARENT] Waiting for child (PID %d)...\n", pid);
+            pid_t done = wait(&status);
+            if (WIFEXITED(status)) {
+                printf("[PARENT] Child %d exited normally with code %d\n",
+                       done, WEXITSTATUS(status));
+            }
+        }
+        return 0;
+    }
+
+    gcc -Wall wait_demo.c -o wait_demo
+    ./wait_demo
+
+  [Insert screenshot of the output.]
+
+
+OBSERVING THE PROCESS TREE
+--------------------------
+  While a program is running (for example, add a sleep(30) to the parent), open a second
+  terminal and run:
+
+    ps -ef | grep fork_demo
+    pstree -p
+
+
+RESULT
+  Three C programs were written and run: one creates a child with fork() and shows PIDs,
+  one replaces the child image with exec, and one uses wait() to collect the child's
+  exit status.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14

@@ -1,0 +1,107 @@
+========================================================================================
+Experiment No. 4: Basic and User Status Commands
+Subject: Fundamentals of Computer Science (26CSE0107)
+Name: Ridhi Mangla
+Roll No: 2610990873
+Group No: 14
+Chitkara University, B.E. Computer Science & Engineering
+========================================================================================
+
+AIM
+  To run the user status and system commands su, sudo, man, help, history, who, whoami,
+  id, uname, uptime, free, tty, cal, date, hostname, reboot and clear, along with their
+  options.
+
+OBJECTIVE
+  To introduce Linux system administration: checking user sessions, escalating privilege
+  carefully, monitoring the system, and controlling the terminal.
+
+LEARNING OUTCOMES
+  - Check the active user, user and group IDs, logged-on users and the terminal in use
+      (whoami, id, who, tty).
+  - Switch and elevate privileges with su and sudo.
+  - Check the kernel, uptime, memory, hostname, date and calendar (uname, uptime, free,
+      hostname, date, cal).
+  - Read documentation and command history (man, help, history).
+  - Manage the terminal and restart or power off safely (clear, reboot).
+
+COMMANDS AND OPTIONS
+--------------------
+  User identity and sessions
+  - whoami: prints the effective user name.
+  - id: prints user and group information. -u prints the UID, -g the primary GID, -G all
+      supplementary GIDs, -n shows names instead of numbers. Example: id -un
+  - who: lists logged-on users. -H adds a header row, -b shows the last boot time, -a
+      shows all session details.
+  - tty: prints the terminal file name. -s runs silently and only returns an exit
+      status.
+
+  Privilege commands
+  - su: switches to another user. su - (or -l) starts a login shell with that user's
+      environment. -c runs a single command.
+  - sudo: runs a command as root or another user as allowed in /etc/sudoers. -u <user>
+      runs as that user, -i opens a root login shell, -l lists allowed commands, -v
+      extends the timestamp, -k clears the cached password.
+
+  System telemetry
+  - uname: -a prints everything, -s the kernel name, -r the kernel release, -m the
+      hardware architecture.
+  - uptime: shows how long the system has run, the number of users and load averages. -p
+      gives a readable form, -s the boot time.
+  - free: shows RAM and swap. -h human-readable, -m megabytes, -g gigabytes, -s
+      <seconds> refreshes continuously.
+  - hostname: -i shows the bound address, -I all addresses, -f the FQDN.
+  - date: -u shows UTC, +"%Y-%m-%d %H:%M:%S" sets a custom format, -s "<string>" sets
+      the time (root only).
+  - cal: -3 shows three months, -y the whole year, -j Julian day numbers.
+
+  Help and history
+  - man: manual pages. man -k <keyword> searches descriptions. man -f <command> gives
+      the one-line summary.
+  - help: information on shell built-ins such as cd, alias and echo. -d gives short
+      descriptions, -m a man-style page.
+  - history: lists past commands. history N shows the last N, -c clears the list, -d
+      <offset> deletes one entry.
+
+  Terminal and power
+  - clear: clears the screen. -x also clears the buffer while keeping scrollback.
+  - reboot: restarts now. -f forces a restart without shutdown services, -p powers off.
+
+
+LAB PROCEDURE
+-------------
+    whoami
+    id
+    id -un
+    who -H
+    tty
+    
+    sudo -l
+    sudo -v
+    su -c "whoami"
+    
+    uname -a
+    uptime -p
+    free -h
+    hostname -I
+    date "+%Y-%m-%d %H:%M:%S"
+    cal -3
+    
+    man -k directory
+    whatis ls
+    help cd
+    history 10
+    
+    clear
+
+  [Insert screenshots of each command's output. Do not run reboot as part of the lab
+  unless your instructor has asked for it.]
+
+
+RESULT
+  User identity, privilege, system telemetry and terminal commands were run and their
+  outputs recorded. The lab shows how to check the current user, switch privileges
+  safely, and inspect system resources.
+
+----------------------------------------------------------------------------------------
+Name: Ridhi Mangla    Roll No: 2610990873    Group No: 14
